@@ -1,5 +1,13 @@
 # Plan
 
+Chebyshev-filtered subspace iteration (ChFSI) was developed
+in the context of electronic structure calculations
+[@zhou2006].
+
+More recently, @kodali2026 proposed a residual-based
+reformulation (R-ChFSI) to improve robustness under
+inexact matrix-vector products.
+
 The paper **Residual-based Chebyshev filtered subspace iteration** investigates how to compute a selected
 set of eigenvalues and eigenvectors of very large matrices efficiently.
 
