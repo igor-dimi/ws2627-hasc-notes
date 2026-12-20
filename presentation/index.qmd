@@ -1,0 +1,117 @@
+---
+title: "Why filter the residual?"
+subtitle: "Chebyshev-filtered subspace iteration"
+author: "Igor Dimitrov"
+institute: "Heidelberg University · Hardware-Aware Scientific Computing"
+title-slide-attributes:
+  data-background-color: "#10394a"
+center: true
+---
+
+## Can we afford lower precision?
+
+A Chebyshev filter amplifies selected eigenvector components [@zhou2006].
+
+$$
+X \longmapsto p_m(A) X
+$$
+
+A degree-$m$ filter takes $m$ products with $A$.
+
+Can we use lower precision for these products and still compute accurate eigenpairs?
+
+::: {.notes}
+Each column of X is a trial vector. We evaluate the polynomial by a
+recurrence, so we never form the matrix polynomial explicitly.
+Think of a large sparse matrix that we must apply dozens of times.
+:::
+
+## What does the residual measure?
+
+{{< include ../shared/includes/_residual.qmd >}}
+
+For $A=\operatorname{diag}(1,3)$, try $\theta=1$ and
+$x=(\cos\alpha,\sin\alpha)^T$.
+
+::: {.fragment}
+$$
+r=\begin{pmatrix}0\\2\sin\alpha\end{pmatrix},
+\qquad \|r\|_2=2|\sin\alpha|.
+$$
+:::
+
+::: {.notes}
+Ask which component survives when we subtract x from Ax.
+Advance once to reveal the calculation.
+:::
+
+## An exact eigenvector with residual norm 2?
+
+At $\alpha=\pi/2$ we have $x=e_2$ and $Ae_2=3e_2$.
+
+$$
+\|Ae_2-\theta e_2\|_2=|3-\theta|.
+$$
+
+::: {.fragment}
+For $\theta=1$ the norm is **2**. For $\theta=3$ it is **0**.
+
+The residual tests the **pair** $(\theta,x)$.
+:::
+
+::: {.notes}
+Pause before revealing the two values. Ask the audience what they
+would change if the vector were already exact.
+:::
+
+## Why the input vector matters
+
+Model an inexact product by $\widehat{Av}=(A+E)v$ with $\|E\|_2\leq\eta$.
+
+:::: {.columns}
+::: {.column width="48%"}
+**Unit vector**
+$$
+\|Ex\|_2 \leq \eta
+$$
+:::
+::: {.column width="52%"}
+**Residual**
+$$
+\|Er\|_2 \leq \eta\|r\|_2
+$$
+:::
+::::
+
+Only the second bound shrinks as $r$ tends to zero for fixed $\eta$.
+
+**R-ChFSI** applies the Chebyshev recurrence to residuals [@kodali2026].
+
+::: {.notes}
+This is an error bound for one product. It illustrates the idea
+behind R-ChFSI. Proving convergence also requires tracking errors
+through the full polynomial recurrence.
+:::
+
+## How much faster was the eigensolver? {background-color="#e6f4f3"}
+
+The TF32B filter combines TF32 arithmetic with BF16 communication
+[@kodali2026].
+
+| Complex Hermitian tests on Aurora | Maximum speedup over FP64 R-ChFSI |
+|:----------------------------|----------------------------------:|
+| Filtering alone             | **2.7×**                          |
+| Full eigensolve             | **2.1×**                          |
+
+The full solve also includes the Rayleigh–Ritz step.
+
+::: {.notes}
+Compare two precision choices for R-ChFSI on Intel Data Center GPU
+Max hardware. The maxima can come from different problem sizes and
+polynomial degrees. See Figures 10 and 11 of the v5 preprint.
+:::
+
+## References
+
+::: {#refs}
+:::

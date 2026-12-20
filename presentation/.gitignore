@@ -1,0 +1,5 @@
+# Quarto project cache
+/.quarto/
+
+# Rendered presentation
+/_slides/

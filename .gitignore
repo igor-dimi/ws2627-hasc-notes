@@ -1,11 +1,9 @@
 # Quarto project caches
 /.quarto/
-/presentation/.quarto/
 
 # Rendered documents
 /_book/
 /_report/
-/presentation/_slides/
 
 # Website output
 /_site/
