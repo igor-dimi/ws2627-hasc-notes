@@ -1,0 +1,22 @@
+project:
+  output-dir: _book
+
+book:
+  title: "Hardware-Aware Scientific Computing"
+  subtitle: "Study Notes"
+  output-file: study-notes
+
+  chapters:
+    - index.qmd
+    - notes/plan.qmd
+    - references.qmd
+
+format:
+  html:
+    theme: cosmo
+    fig-format: svg
+    toc: true
+
+  pdf:
+    documentclass: scrreprt
+    fig-format: pdf

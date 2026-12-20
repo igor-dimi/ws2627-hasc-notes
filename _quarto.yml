@@ -1,28 +1,17 @@
 project:
   type: book
 
-book:
-  title: "Hardware Aware Scientific Computing"
-  author: "Norah Jones"
-  date: "10/21/2026"
-  chapters:
-    - index.qmd
-    - plan.qmd
-    - references.qmd
+profile:
+  group:
+    - [notes, report]
 
-bibliography: references.bib
+book:
+  author: "Igor Dimitrov"
+
+bibliography: shared/references.bib
 
 number-depth: 2
 
-format:
-  html:
-    fig-format: svg
-    theme:
-      - cosmo
-      - brand
-  pdf:
-    documentclass: scrreprt
-    fig-format: pdf
-
-
-
+execute:
+  echo: false
+  warning: false

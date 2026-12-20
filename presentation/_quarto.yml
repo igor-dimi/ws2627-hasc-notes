@@ -1,0 +1,21 @@
+project:
+  type: default
+  output-dir: _slides
+  render:
+    - index.qmd
+
+format:
+  revealjs:
+    theme: simple
+    slide-number: true
+    progress: true
+    transition: fade
+    width: 1600
+    height: 900
+    pdf-separate-fragments: false
+
+bibliography: ../shared/references.bib
+
+execute:
+  echo: false
+  warning: false

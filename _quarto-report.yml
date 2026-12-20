@@ -1,0 +1,19 @@
+project:
+  output-dir: _report
+
+book:
+  title: "Residual-Based Chebyshev-Filtered Subspace Iteration"
+  subtitle: "Seminar Report"
+  output-file: report
+
+  chapters:
+    - index.qmd
+    - references.qmd
+
+format:
+  pdf:
+    documentclass: scrreprt
+    fig-format: pdf
+    fontsize: 11pt
+    papersize: a4
+    toc: true
