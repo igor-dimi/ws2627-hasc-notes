@@ -9,6 +9,7 @@ book:
   chapters:
     - index.qmd
     - notes/plan.qmd
+    - notes/residuals.qmd
     - references.qmd
 
 format:

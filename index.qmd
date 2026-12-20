@@ -1,5 +1,19 @@
-# Preface {.unnumbered}
+# Overview {.unnumbered}
 
-This is a Quarto book.
+::: {.content-visible when-profile="notes"}
 
-To learn more about Quarto books visit <https://quarto.org/docs/books>.
+These are my working notes for the Hardware-Aware Scientific Computing seminar in the winter semester
+2026/27.
+
+My central question while reading @kodali2026 is how an eigensolver achieve high accuracy when its matrix-vector products are computed approximately.
+
+
+:::
+
+::: {.content-visible when-profile="report"}
+
+This report examines how the residual-based formulation of
+Chebyshev filtering in @kodali2026 handles inexact
+matrix-vector products.
+
+:::

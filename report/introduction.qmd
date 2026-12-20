@@ -1,0 +1,46 @@
+# Introduction
+
+## Eigenpair residuals
+
+{{< include ../shared/includes/_residual.qmd >}}
+
+The residual provides a measure of how accurately an
+approximate eigenpair satisfies the eigenvalue equation.
+
+## Motivation for residual-based formulations
+
+Consider computing $Ar$ with the residual defined
+in @eq-residual.
+
+Suppose that an inexact matrix-vector product can be
+represented as
+
+$$
+\operatorname{fl}(Ar) = (A+E)r,
+$$
+
+where $E$ denotes a perturbation of the original matrix.
+
+The absolute error then satisfies
+
+$$
+\|\operatorname{fl}(Ar)-Ar\|_2
+=
+\|Er\|_2
+\leq
+\|E\|_2 \|r\|_2.
+$$
+
+For uniformly bounded perturbations, this error bound
+tends to zero as the residual vanishes.
+
+In comparison, the corresponding bound for a normalized
+eigenvector estimate is
+
+$$
+\|Ex\|_2 \leq \|E\|_2.
+$$
+
+This observation motivates the investigation of
+residual-based formulations of polynomial filtering
+methods.

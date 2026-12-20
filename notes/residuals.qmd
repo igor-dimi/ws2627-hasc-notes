@@ -1,0 +1,56 @@
+# What does the residual measure?
+
+{{< include ../shared/includes/_residual.qmd >}}
+
+## A simple two-dimensional example
+
+Consider the matrix
+
+$$
+A =
+\begin{pmatrix}
+1 & 0 \\
+0 & 3
+\end{pmatrix}
+$$
+
+and the approximate eigenpair
+
+$$
+\theta = 1,
+\qquad
+x =
+\begin{pmatrix}
+\cos\alpha \\
+\sin\alpha
+\end{pmatrix}.
+$$
+
+By @eq-residual, we obtain
+
+$$
+r =
+\begin{pmatrix}
+0 \\
+2\sin\alpha
+\end{pmatrix}.
+$$
+
+Consequently,
+
+$$
+\|r\|_2 = 2|\sin\alpha|.
+$$
+
+The residual norm therefore depends directly on the angle
+between our approximate eigenvector and the desired
+eigenvector.
+
+## Questions
+
+- What happens when $\alpha \to 0$?
+- At $\alpha = \pi/2$, the vector is an exact eigenvector.
+  Why is the residual norm still $2$?
+- What changes if we choose $\theta = 3$?
+- How does this generalize to higher dimensions?
+- What role does the spectral gap play?

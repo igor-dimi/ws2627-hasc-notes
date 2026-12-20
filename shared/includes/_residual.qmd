@@ -1,0 +1,6 @@
+For a Hermitian matrix $A$ and an approximate eigenpair
+$(\theta,x)$ with $\|x\|_2=1$, the **eigenpair residual** is
+
+$$
+r = Ax - \theta x.
+$$ {#eq-residual}
