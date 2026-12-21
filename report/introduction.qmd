@@ -44,3 +44,15 @@ $$
 This observation motivates the investigation of
 residual-based formulations of polynomial filtering
 methods.
+
+Consider $A=\operatorname{diag}(1,3)$ and
+$x=(\cos\alpha,\sin\alpha)^T$.
+
+For $0\leq\alpha\leq\pi/2$, the residual norms for
+$\theta=1$ and $\theta=3$ are $2\sin\alpha$ and
+$2\cos\alpha$, respectively.
+
+As @fig-residual-angle shows, they coincide at
+$\alpha=\pi/4$.
+
+{{< include ../shared/includes/_residual-plot.qmd >}}

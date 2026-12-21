@@ -64,6 +64,16 @@ Pause before revealing the two values. Ask the audience what they
 would change if the vector were already exact.
 :::
 
+## Which eigenvalue fits the vector better?
+
+{{< include ../shared/includes/_residual-plot.qmd >}}
+
+::: {.notes}
+Pause at the crossing. Could a third value of theta
+give an even smaller residual? Does that value have
+to be an eigenvalue?
+:::
+
 ## Why the input vector matters
 
 Model an inexact product by $\widehat{Av}=(A+E)v$ with $\|E\|_2\leq\eta$.

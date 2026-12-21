@@ -54,3 +54,10 @@ eigenvector.
 - What changes if we choose $\theta = 3$?
 - How does this generalize to higher dimensions?
 - What role does the spectral gap play?
+
+{{< include ../shared/includes/_residual-plot.qmd >}}
+
+At $\alpha=\pi/4$ both candidates give the same residual norm
+(@fig-residual-angle). Can a different value of $\theta$
+do better?
+

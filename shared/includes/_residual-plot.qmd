@@ -1,0 +1,36 @@
+```{python}
+#| label: fig-residual-angle
+#| fig-cap: 'Residual norms for $A=\operatorname{diag}(1,3)$ and $x=(\cos\alpha,\sin\alpha)^T$.'
+#| fig-alt: 'As the angle increases from 0 to pi/2, the residual norm for theta = 1 rises from 0 to 2 and the norm for theta = 3 falls from 2 to 0. Both equal the square root of 2 at pi/4.'
+#| fig-align: center
+#| echo: false
+
+import numpy as np
+import matplotlib.pyplot as plt
+
+alpha = np.linspace(0, np.pi / 2, 401)
+fig, ax = plt.subplots(figsize=(8, 3.9), dpi=220, layout="constrained")
+ax.plot(alpha, 2 * np.sin(alpha), color="#006B73", lw=3,
+        label=r"$\theta=1 \;\Rightarrow\;\|r\|_2=2\sin\alpha$")
+ax.plot(alpha, 2 * np.cos(alpha), color="#B94719", lw=3, ls="--",
+        label=r"$\theta=3 \;\Rightarrow\;\|r\|_2=2\cos\alpha$")
+
+# Both candidate eigenvalues give the same residual norm at pi/4.
+mid = np.pi / 4
+ax.vlines(mid, 0, np.sqrt(2), color="#687784", ls=":", lw=1.3)
+ax.scatter(mid, np.sqrt(2), color="#192E46", s=60, zorder=3)
+ax.annotate(r"$\sqrt{2}$", (mid, np.sqrt(2)), xytext=(0, 14),
+            textcoords="offset points", ha="center", fontsize=14)
+
+ax.set_xticks(np.arange(5) * np.pi / 8,
+              ["0", r"$\pi/8$", r"$\pi/4$", r"$3\pi/8$", r"$\pi/2$"])
+ax.set(xlim=(0, np.pi / 2), ylim=(0, 2.1), yticks=[0, 0.5, 1, 1.5, 2])
+ax.set_xlabel(r"Angle $\alpha$ from $e_1$", fontsize=13)
+ax.set_ylabel(r"Residual norm $\|Ax-\theta x\|_2$", fontsize=13)
+ax.tick_params(labelsize=12, length=0, pad=6)
+ax.spines[["top", "right"]].set_visible(False)
+ax.grid(axis="y", color="#E0E7EC")
+ax.legend(loc="lower center", bbox_to_anchor=(0.5, 1), ncol=2,
+          frameon=False, fontsize=14, columnspacing=3)
+plt.show()
+```
