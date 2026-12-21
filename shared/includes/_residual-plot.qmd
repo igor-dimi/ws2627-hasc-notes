@@ -5,8 +5,15 @@
 #| fig-align: center
 #| echo: false
 
+import os
 import numpy as np
 import matplotlib.pyplot as plt
+
+from matplotlib_inline.backend_inline import set_matplotlib_formats
+
+fmt = os.environ.get("QUARTO_FIG_FORMAT")
+
+set_matplotlib_formats("pdf" if fmt == "pdf" else "svg")
 
 alpha = np.linspace(0, np.pi / 2, 401)
 fig, ax = plt.subplots(figsize=(8, 3.9), dpi=220, layout="constrained")
