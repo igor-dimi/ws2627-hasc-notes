@@ -61,3 +61,9 @@ At $\alpha=\pi/4$ both candidates give the same residual norm
 (@fig-residual-angle). Can a different value of $\theta$
 do better?
 
+For our real unit vector, the Rayleigh quotient is
+
+$$
+\ip{x}{Ax} = 1 + 2\sin^2\alpha.
+$$
+

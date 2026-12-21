@@ -1,5 +1,6 @@
 project:
   type: book
+  pre-render: python scripts/generate_macros.py
 
 profile:
   group:
@@ -15,3 +16,10 @@ number-depth: 2
 execute:
   echo: false
   warning: false
+
+format:
+  html:
+    include-before-body: shared/mathematics/macros.html
+
+  pdf:
+    include-in-header: shared/mathematics/macros.tex

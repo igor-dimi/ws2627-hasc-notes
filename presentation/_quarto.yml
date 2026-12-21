@@ -1,5 +1,6 @@
 project:
   type: default
+  pre-render: python ../scripts/generate_macros.py
   output-dir: _slides
   render:
     - index.qmd
@@ -14,6 +15,7 @@ format:
     height: 900
     pdf-separate-fragments: false
     chalkboard: true
+    include-after-body: ../shared/mathematics/macros.html
 
 bibliography: ../shared/references.bib
 

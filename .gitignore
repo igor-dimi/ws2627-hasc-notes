@@ -10,3 +10,4 @@
 
 # Intermediate Jupyter notebooks
 **/*.quarto_ipynb
+/shared/mathematics/macros.html

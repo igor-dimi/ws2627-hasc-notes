@@ -24,7 +24,7 @@ notes:
 	$(QUARTO) render --profile notes
 
 report:
-	$(QUARTO) render --profile report
+	$(QUARTO) render --profile report --to pdf
 
 slides:
 	$(QUARTO) render presentation
@@ -37,3 +37,8 @@ preview-report:
 
 preview-slides:
 	$(QUARTO) preview presentation --port 4300 $(PREVIEW_FLAGS)
+
+.PHONY: macros
+
+macros:
+	python scripts/generate_macros.py
