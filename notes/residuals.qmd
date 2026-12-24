@@ -55,7 +55,7 @@ eigenvector.
 - How does this generalize to higher dimensions?
 - What role does the spectral gap play?
 
-{{< include ../shared/includes/_residual-plot.qmd >}}
+{{< include ../shared/interactive/_residual-explorer.qmd >}}
 
 At $\alpha=\pi/4$ both candidates give the same residual norm
 (@fig-residual-angle). Can a different value of $\theta$
@@ -67,3 +67,61 @@ $$
 \ip{x}{Ax} = 1 + 2\sin^2\alpha.
 $$
 
+## Residual applet
+
+::: {.residual-geometry data-angle='0' data-theta='rayleigh'}
+:::
+
+
+### Identical view
+
+{{< include ../shared/interactive/jsxgraph/_rayleigh-geometry.qmd >}}
+
+
+### with labels
+
+:::: {#fig-projection}
+
+::: {.residual-geometry data-angle="45" data-theta="rayleigh"}
+:::
+
+Projection of $Ax$ onto the line through $x$.
+
+::::
+
+The right angle in @fig-projection explains the minimum.
+
+## Which point on the line is closest to $Ax$?
+
+For $A=\operatorname{diag}(1,3)$, let $x=(\cos\alpha,\sin\alpha)^T$.
+At $45^\circ$ the choices $\theta=1$ and $\theta=3$ tie. Both give
+$\|r\|_2=\sqrt{2}$. What happens between them?
+
+:::: {#fig-residual-geometry}
+
+::: {.residual-geometry data-angle="45" data-theta="1"}
+:::
+
+The arrow from $\theta x$ to $Ax$ is the residual $r$.
+
+::::
+
+Keep $x$ fixed in @fig-residual-geometry and vary $\theta$. The tail of
+the residual moves along $\operatorname{span}(x)$. Its head stays at $Ax$.
+
+### The shortest residual
+
+The closest point is the orthogonal projection $\rho x$, where
+$\rho=x^TAx$ because $\|x\|_2=1$. Indeed, $x^T(Ax-\rho x)=0$. Hence
+
+$$
+\|Ax-\theta x\|_2^2
+= \underbrace{\|Ax-\rho x\|_2^2}_{\text{minimum squared norm}}
++ (\theta-\rho)^2.
+$$
+
+::: {.residual-geometry data-angle="45" data-theta="rayleigh"}
+:::
+
+At $45^\circ$, $\rho=2$ and the minimum norm is $1$. A zero inner
+product $x^Tr$ alone does not certify an eigenpair. For that we need $r=0$.

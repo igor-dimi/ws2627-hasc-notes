@@ -1,0 +1,2 @@
+::: {.residual-geometry data-angle="45" data-theta="rayleigh"}
+:::

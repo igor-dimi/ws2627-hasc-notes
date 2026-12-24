@@ -4,4 +4,4 @@ the **eigenpair residual** is
 
 $$
 r = Ax - \theta x.
-$$ {#eq-residual}
+$$ 

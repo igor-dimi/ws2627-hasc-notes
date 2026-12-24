@@ -1,0 +1,78 @@
+/* Hide only the snapshot belonging to a successfully created board. */
+.hasc-live { display: none; }
+.hasc-snapshot { display: block; margin-inline: auto; max-width: 100%; }
+.reveal .slides img.hasc-snapshot { width: 1100px; max-width: 100%; max-height: 610px; margin: 0 auto; object-fit: contain; }
+@media screen {
+  html:not(.reveal-print):not(.print-pdf) .hasc-live {
+    display: block; width: 100%; max-width: 1160px; margin: 0 auto; container-type: inline-size;
+  }
+  html:not(.reveal-print):not(.print-pdf) .hasc-live.is-ready + img.hasc-snapshot {
+    display: none !important;
+  }
+}
+.hasc-live .rg-card, .hasc-live .rg-card * { box-sizing: border-box; }
+.hasc-live .rg-card {
+  --ink: #143649; --muted: #456271; --teal: #00746c; --purple: #7241a4;
+  background: #fff; color: var(--ink); color-scheme: light; text-align: left;
+  border: 1px solid #c8d8df; border-radius: .72em; overflow: hidden;
+  font: 500 clamp(15px, 2.26cqw, 27px)/1.32 system-ui, sans-serif;
+  letter-spacing: normal; font-variant-numeric: tabular-nums; text-transform: none;
+  display: grid; grid-template-columns: 54% 46%; align-items: center;
+}
+.hasc-live .rg-plot { position: relative; min-width: 0; width: 100%; }
+.hasc-live .rg-plot .jxgbox {
+  border: 0; width: 100%; aspect-ratio: 1; border-radius: 0; background: transparent;
+  touch-action: none; cursor: default;
+}
+.hasc-live .rg-plot svg { max-width: none; max-height: none; margin: 0; }
+.hasc-live .rg-plot .rg-symbol {
+  font-family: Georgia, serif; font-weight: 600; font-style: italic;
+  paint-order: stroke; stroke: white; stroke-width: 4px; stroke-linejoin: round;
+}
+.hasc-live .rg-plot .rg-tick { font-family: system-ui, sans-serif; font-weight: 450; }
+.hasc-live .rg-inset {
+  position: absolute; right: 6%; top: 5%; pointer-events: none;
+  background: white; font: 1.12em Georgia, serif; padding: .12em .26em;
+}
+.hasc-live .rg-controls {
+  min-width: 0; background: #f3f8fa; align-self: stretch; padding: 1.15em 1.35em;
+  border-left: 1px solid #d5e3e9; display: flex; flex-direction: column;
+  justify-content: space-between; gap: .61em;
+}
+.hasc-live .rg-row, .hasc-live .rg-options { display: flex; align-items: center; gap: .35em; }
+.hasc-live .rg-row { justify-content: space-between; }
+.hasc-live .rg-hint { padding-right: .55em; font-size: .87em; color: var(--muted); }
+.hasc-live .rg-hint i { color: var(--teal); font: italic 700 1.2em Georgia, serif; }
+.hasc-live .rg-card button {
+  appearance: none; margin: 0; padding: .38em .52em; cursor: pointer; min-height: 2em;
+  font: inherit; color: var(--ink); border: 1px solid #b9cdd7;
+  border-radius: .4em; background: white; white-space: nowrap;
+}
+.hasc-live .rg-card button:hover { border-color: var(--purple); }
+.hasc-live .rg-card .rg-reset { font-size: .92em; padding: .25em .55em; }
+.hasc-live .rg-options button { flex: 1; font-family: Georgia, serif; font-size: 1.03em; }
+.hasc-live .rg-options button[aria-pressed=true] {
+  background: var(--purple); color: white; border-color: var(--purple);
+}
+.hasc-live .rg-card :focus-visible { outline: 3px solid #147ab2; outline-offset: 3px; }
+.hasc-live .rg-card input {
+  display: block; height: 1.65em; width: 100%; min-width: 0; margin: 0; cursor: pointer;
+  font: inherit; accent-color: var(--accent);
+}
+.hasc-live .rg-angle { --accent: var(--teal); }
+.hasc-live .rg-theta { --accent: var(--purple); }
+.hasc-live .rg-card output { color: var(--accent); font-weight: 660; font-size: 1.12em; }
+.hasc-live .rg-readings { border-top: 1px solid #c6d9e2; padding-top: .75em; }
+.hasc-live .rg-pair { display: grid; grid-template-columns: 1fr 1fr; }
+.hasc-live .rg-pair > div + div { padding-left: 1.1em; border-left: 1px solid #c6d9e2; }
+.hasc-live .rg-pair span { font: 1.15em Georgia, serif; }
+.hasc-live .rg-pair strong { display: block; font-size: 1.46em; font-weight: 650; }
+.hasc-live .rg-pair > div:first-child { color: #b83f13; }
+.hasc-live .rg-status { margin-top: .55em; color: var(--muted); font-size: .94em; }
+@container (max-width: 610px) {
+  .hasc-live .rg-card { grid-template-columns: 100%; }
+  .hasc-live .rg-plot { width: min(100%, 390px); margin: auto; }
+  .hasc-live .rg-controls { border-top: 1px solid #d5e3e9; border-left: 0; padding: .9em 1em; }
+  .hasc-live .rg-pair > div { display: flex; align-items: baseline; gap: .6em; }
+  .hasc-live .rg-pair strong { font-size: 1.24em; }
+}

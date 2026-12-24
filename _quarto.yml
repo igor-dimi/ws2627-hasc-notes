@@ -2,6 +2,9 @@ project:
   type: book
   pre-render: python scripts/generate_macros.py
 
+filters:
+  - shared/interactive/jsxgraph/boards.lua
+
 profile:
   group:
     - [notes, report]

@@ -5,6 +5,9 @@ project:
   render:
     - index.qmd
 
+filters:
+  - ../shared/interactive/jsxgraph/boards.lua
+
 format:
   revealjs:
     theme: simple

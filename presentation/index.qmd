@@ -28,7 +28,11 @@ Think of a large sparse matrix that we must apply dozens of times.
 
 ## What does the residual measure?
 
+::: {#def-residual}
+
 {{< include ../shared/includes/_residual.qmd >}}
+
+:::
 
 For $A=\operatorname{diag}(1,3)$, try $\theta=1$ and
 $x=(\cos\alpha,\sin\alpha)^T$.
@@ -66,13 +70,35 @@ would change if the vector were already exact.
 
 ## Which eigenvalue fits the vector better?
 
-{{< include ../shared/includes/_residual-plot.qmd >}}
+{{< include ../shared/interactive/_residual-explorer.qmd >}}
+
 
 ::: {.notes}
 Pause at the crossing. Could a third value of theta
 give an even smaller residual? Does that value have
 to be an eigenvalue?
 :::
+
+## Which scalar shortens the residual?
+
+::: {.residual-geometry data-angle="45" data-theta="1"}
+:::
+
+::: {.notes}
+Keep the angle at 45 degrees. Switch from 1 to 3. Both lengths equal
+the square root of two. Ask where the tail should go to shorten the arrow.
+:::
+
+## The shortest residual is perpendicular to $x$
+
+{{< include ../shared/interactive/jsxgraph/_rayleigh-geometry.qmd >}}
+
+::: {.notes}
+The Rayleigh quotient is 2 here. The length drops to 1. Drag the green
+point toward the vertical axis. The right angle persists until the residual
+vanishes. Return to the preceding slide to show its settings are independent.
+:::
+
 
 ## Why the input vector matters
 
@@ -121,7 +147,37 @@ Max hardware. The maxima can come from different problem sizes and
 polynomial degrees. See Figures 10 and 11 of the v5 preprint.
 :::
 
+## Can another scalar do better?
+
+::: {.residual-repeat data-angle="45" data-rayleigh="true"}
+:::
+
+## Back to an exact eigenvector
+
+::: {.residual-repeat data-angle="90"}
+:::
+
+## Why filter the residual?
+
+Recall @def-residual.
+
+{{< include ../shared/includes/_residual.qmd >}}
+
+## Residual evaluation in finite precision
+
+::: {.callout-note title="Reminder"}
+
+{{< include ../shared/includes/_residual.qmd >}}
+
+:::
+
+## Residual applet
+
+::: {.residual-geometry data-angle='45' data-theta='1'}
+:::
+
 ## References
 
 ::: {#refs}
 :::
+

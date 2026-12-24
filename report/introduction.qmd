@@ -55,4 +55,17 @@ $2\cos\alpha$, respectively.
 As @fig-residual-angle shows, they coincide at
 $\alpha=\pi/4$.
 
-{{< include ../shared/includes/_residual-plot.qmd >}}
+{{< include ../shared/interactive/_residual-explorer.qmd >}}
+
+For a real symmetric matrix $A$ and a fixed real unit vector $x$, the scalar $\rho=x^TAx$ minimizes
+$\|Ax-\theta x\|_2$ over real $\theta$. The residual is then perpendicular
+to $x$, as shown in @fig-residual-projection.
+
+:::: {#fig-residual-projection}
+
+{{< include ../shared/interactive/jsxgraph/_rayleigh-geometry.qmd >}}
+
+Projection of $Ax$ onto $\operatorname{span}(x)$ for $A=\operatorname{diag}(1,3)$.
+The perpendicular residual has length $1$.
+
+::::
